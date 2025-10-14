@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Ácidos y Bases</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #c2e9fb, #a1c4fd);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      color: #003366;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+    button {
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #357ABD;
+    }
+    #feedback {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Juego de Ácidos y Bases</h1>
+  <div class="card">
+    <p id="question">Cargando pregunta...</p>
+    <div id="options"></div>
+    <p id="feedback"></p>
+  </div>
+  <script>
+    const questions = [
+      { q: "HCl es un...", o: ["Ácido fuerte", "Base fuerte", "Sal neutra"], a: 0 },
+      { q: "NaOH es un...", o: ["Ácido débil", "Base fuerte", "Sal ácida"], a: 1 },
+      { q: "CH3COOH es un...", o: ["Ácido débil", "Base fuerte", "Sal básica"], a: 0 },
+      { q: "NH3 es un...", o: ["Ácido débil", "Base débil", "Sal neutra"], a: 1 },
+      { q: "KCl proviene de...", o: ["Ácido fuerte + Base fuerte", "Ácido débil + Base fuerte", "Ácido fuerte + Base débil"], a: 0 },
+      { q: "NH4Cl en agua tiene carácter...", o: ["Básico", "Ácido", "Neutro"], a: 1 },
+      { q: "K2CO3 en agua es...", o: ["Básico", "Ácido", "Neutro"], a: 0 }
+    ];
+
+    let index = 0;
+    const qEl = document.getElementById("question");
+    const oEl = document.getElementById("options");
+    const fEl = document.getElementById("feedback");
+
+    function loadQuestion() {
+      const q = questions[index];
+      qEl.textContent = q.q;
+      oEl.innerHTML = "";
+      fEl.textContent = "";
+      q.o.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i);
+        oEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(choice) {
+      const correct = questions[index].a;
+      if (choice === correct) {
+        fEl.textContent = "✅ ¡Correcto!";
+        fEl.style.color = "green";
+      } else {
+        fEl.textContent = "❌ Incorrecto. Intenta otra vez.";
+        fEl.style.color = "red";
+      }
+      setTimeout(() => {
+        index = (index + 1) % questions.length;
+        loadQuestion();
+      }, 1000);
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
